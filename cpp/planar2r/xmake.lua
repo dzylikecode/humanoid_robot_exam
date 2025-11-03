@@ -1,0 +1,27 @@
+add_rules("mode.debug", "mode.release")
+add_requires("eigen", "gtest", "matplotplusplus")
+add_rules("plugin.compile_commands.autoupdate",{outputdir =".vscode"})
+set_languages("c++20")
+
+target("planar2r")
+    set_kind("static")
+    add_files("src/plannar2r.cpp")
+    add_includedirs("include")
+    add_packages("eigen")
+
+target("planar2r_test")
+    set_kind("binary")
+    add_files("test/test_*.cpp")
+    add_includedirs("include")
+    add_deps("planar2r")
+    add_packages("eigen", "gtest")
+    add_tests("default")
+    
+
+target("figure")
+    set_kind("binary")
+    add_files("example/figure.cpp")
+    add_includedirs("include")
+    add_packages("matplotplusplus")
+    add_deps("planar2r")
+    add_packages("eigen")

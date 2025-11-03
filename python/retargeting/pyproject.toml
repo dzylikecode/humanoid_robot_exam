@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "retargeting"
+version = "0.1.0"
+description = ""
+authors = ["Dz <MathBeWithCode@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.11"
+general-motion-retargeting = {git = "https://github.com/YanjieZe/GMR.git", branch = "master"}
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
