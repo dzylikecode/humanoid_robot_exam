@@ -36,14 +36,14 @@ int main() {
   std::vector<double> ts = linspace(startTime, endTime);
 
   std::vector<CartSample> robotPath;
-  robotPath.reserve(ts.size());
-  for (const auto &ti : ts) {
-    CartSample sample;
-    sample.t = ti;
-    sample.p = Eigen::Vector2d(trajectoryX.pos(ti), trajectoryY.pos(ti));
-    sample.v = Eigen::Vector2d(trajectoryX.vel(ti), trajectoryY.vel(ti));
-    robotPath.push_back(sample);
-  }
+  std::transform(
+      ts.begin(), ts.end(), std::back_inserter(robotPath), [&](double ti) {
+        CartSample sample;
+        sample.t = ti;
+        sample.p = Eigen::Vector2d(trajectoryX.pos(ti), trajectoryY.pos(ti));
+        sample.v = Eigen::Vector2d(trajectoryX.vel(ti), trajectoryY.vel(ti));
+        return sample;
+      });
 
   {
     subplot(3, 2, 0);
